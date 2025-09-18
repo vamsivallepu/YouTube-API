@@ -77,7 +77,7 @@ class VideoDashboardView(View):
             HttpResponse: The rendered HTML template displaying the dashboard.
         """
         # Get all the videos from the database
-        videos = Video.objects.all()
+        videos = Video.objects.order_by('-published_at')
 
         # Apply filters if provided in the query parameters
         search_query = request.GET.get('search')

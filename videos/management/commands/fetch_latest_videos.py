@@ -61,7 +61,7 @@ class Command(BaseCommand):
                 error = e.response.json()
                 # if quota exceeds for one api key, increment the API_KEY_INDEX
                 if error["error"]["errors"][0]["reason"] == "quotaExceeded":
-                    if API_KEY_INDEX < len(API_KEY_LIST) - 1:
+                    if API_KEY_INDEX < len(YOUTUBE_API_KEYS) - 1:
                         API_KEY_INDEX += 1
                         continue
                     else:
